@@ -81,7 +81,7 @@ abbrev pushFwdField
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M]
     [IsManifold I ∞ N] in
-@[simp] private theorem pushFwdField_apply_at_image
+@[simp high] private theorem pushFwdField_apply_at_image
     (Phi : M ≃ₘ⟮I, I⟯ N) (X : (p : M) -> TangentSpace I p) (x : M) :
     pushFwdField (I := I) Phi X (Phi x) =
       mfderiv I I (Phi : M -> N) x (X x) :=

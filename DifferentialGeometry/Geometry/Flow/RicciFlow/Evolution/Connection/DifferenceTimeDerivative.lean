@@ -1,6 +1,8 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.VariationInvariant
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.MetricCovariantDerivative
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
 public import DifferentialGeometry.Geometry.Metric.MetricCovariantDerivative
 public import DifferentialGeometry.Analysis.Calculus.Derivative.VanishingInner

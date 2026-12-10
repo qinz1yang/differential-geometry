@@ -3,7 +3,6 @@ module
 public import DifferentialGeometry.Geometry.Metric.Family.RiemannCompositionField
 public import DifferentialGeometry.Geometry.Metric.Family.Curvature
 public import DifferentialGeometry.Geometry.Curvature.DimensionThree.Reconstruction.RiemannFromRicci
-public import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Uhlenbeck.CurvatureEvolution
 public import DifferentialGeometry.Geometry.Metric.Family.DimensionThree
 
 @[expose] public section

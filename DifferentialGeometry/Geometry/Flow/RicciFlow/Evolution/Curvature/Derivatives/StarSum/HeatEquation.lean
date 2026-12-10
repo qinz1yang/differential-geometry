@@ -1,6 +1,7 @@
 module
 
 public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.StarSum.TimeRecursion
+public import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Connection.Components
 
 public section
 
